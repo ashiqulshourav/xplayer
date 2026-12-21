@@ -51,3 +51,17 @@ A new decision should include context, considered options, selected option, cons
 - Proposed five-item navigation: Home, Matches, Ranks, Notifications, Menu.
 - Database and API design remain ahead of mobile UI implementation.
 - Details: `docs/UI_UX_DESIGN_SPEC.md`.
+
+
+## DEC-ADMIN-001 — Vue management dashboard
+
+- **Status:** CONFIRMED direction on 2026-12-21.
+- Build a separate management web application with Vue 3 + TypeScript + Vite.
+- This choice reflects the product owner's experience with their `ashiqulshourav/back-stage` project.
+- Reuse only generic engineering patterns after review: feature modules, API/type separation, focused reusable components, Vue Router, Pinia where needed, and permission-aware navigation.
+- The Vue app and React Native app share the Node.js + Express + TypeScript API and PostgreSQL database. Vue is not the backend.
+- Enforce roles, permissions and geographic scopes in backend endpoints; frontend guards are not a security boundary.
+- **Strictly exclude all betting/gambling code and domain features** from the reference project, including betting APIs/stores/screens, odds, wagers, settlement, wallets/balances and betting risk controls.
+- Keep dependencies lean and modules independently understandable.
+- Implementation remains after Database and API contract design.
+- Details: `docs/ADMIN_DASHBOARD_ARCHITECTURE.md`.
