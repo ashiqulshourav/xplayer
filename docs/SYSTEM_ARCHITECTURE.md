@@ -97,3 +97,11 @@ Use feature-based modules, focused reusable components, API/type separation, Vue
 The reference project `ashiqulshourav/back-stage` is for generic Vue/TypeScript administration patterns only. Betting/gambling code, APIs, stores, screens, schema, settlement, odds, wagers, wallets/balances and betting risk controls are explicitly excluded.
 
 Detailed direction: `docs/ADMIN_DASHBOARD_ARCHITECTURE.md`.
+
+## Deployment domains — confirmed 2026-12-21
+
+- `xplayer.devnotation.com`: public landing and downloads.
+- `apix.devnotation.com`: central backend API (`/api/v1/*`).
+- `adminx.devnotation.com`: management dashboard.
+
+These are planned hostnames, not evidence of DNS or deployment configuration.
