@@ -12,6 +12,7 @@ XPLAYER aims to make verified sports participation and performance measurable fo
 - `docs/FEATURE_REGISTRY.md` — feature inventory, dependencies and status.
 - `docs/DEVELOPMENT_ROADMAP.md` — proposed delivery sequence and gates.
 - `docs/SYSTEM_ARCHITECTURE.md` — high-level architecture and boundaries.
+- `docs/ADMIN_DASHBOARD_ARCHITECTURE.md` — Vue 3 + TypeScript management dashboard architecture, reference patterns and explicit no-betting boundary.
 - `docs/DATABASE_DESIGN.md` — initial data model proposal; not an approved migration.
 - `docs/API_CONTRACT.md` — initial API surface and payload principles; schemas remain to be finalized.
 - `docs/SECURITY_AND_ANTICHEAT.md` — threat areas and planned controls.
@@ -26,6 +27,7 @@ This pack establishes the planning baseline only. The UI/UX direction is also do
 ## Technology direction
 
 - Mobile: React Native + Expo; Android validation first, then iOS.
+- Management dashboard: Vue 3 + TypeScript + Vite; lightweight modular admin client sharing the same backend API. The `back-stage` project is a generic engineering reference only; betting/gambling functionality is excluded.
 - Backend: Node.js + Express, API-first under `/api/v1/*`.
 - Database: PostgreSQL, initially using Supabase Free for development/staging evaluation.
 - Mobile offline event queue: SQLite with client-generated `clientEventId` values.
