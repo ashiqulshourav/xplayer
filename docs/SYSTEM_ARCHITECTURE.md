@@ -86,3 +86,14 @@ Alternative terminal/exception states may include `CANCELLED`, `DISPUTED`, `UNVE
 ## 8. Operational concerns
 
 Plan for structured logs with request/correlation IDs, match/event IDs, health/readiness endpoints, database migrations, backups and restore drills, monitoring for sync failures and stale queues, and safe shutdown. Define retention/deletion policy for location and audit data before launch.
+
+
+## 9. Management dashboard
+
+A separate management web app is planned using Vue 3 + TypeScript + Vite. It uses the same Node.js + Express API as the React Native player app; it is not a second backend and must not connect to privileged database credentials directly.
+
+Use feature-based modules, focused reusable components, API/type separation, Vue Router and Pinia only where shared state is needed. Keep dependencies lean, lazy-load feature routes, and paginate/filter large data sets server-side. Backend authorization, role permissions and geographic scopes must be enforced on every protected endpoint; frontend route guards are not security boundaries.
+
+The reference project `ashiqulshourav/back-stage` is for generic Vue/TypeScript administration patterns only. Betting/gambling code, APIs, stores, screens, schema, settlement, odds, wagers, wallets/balances and betting risk controls are explicitly excluded.
+
+Detailed direction: `docs/ADMIN_DASHBOARD_ARCHITECTURE.md`.
