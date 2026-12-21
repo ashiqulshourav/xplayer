@@ -149,3 +149,16 @@ The first useful release should reliably allow a small group to create a match a
 The current proposed direction uses familiar Facebook-inspired navigation patterns (top-level navigation, tabs, grouped cards, and category-based settings) without copying Facebook branding or social-feed features. XPLAYER has no social posting feed, posts, likes, or comments. Dark mode is the default and Light mode is selectable in Settings → Appearance. Proposed navigation: Home, Matches, Ranks, Notifications, Menu. See `docs/UI_UX_DESIGN_SPEC.md` for the screen/content plan and open decisions.
 
 **Implementation order remains unchanged:** database architecture and API contracts first; mobile UI implementation only after the core backend contracts and match/sync/verification rules are reviewed and accepted.
+
+
+## Management Dashboard Architecture
+
+A separate web-based management dashboard will be built with Vue 3 + TypeScript + Vite. This choice reflects the product owner's hands-on experience with the `back-stage` Vue/TypeScript project. Use its effective patterns (feature modules, API/type separation, reusable components, Pinia, Vue Router, permission-aware navigation) as references, not as a code-import requirement.
+
+The Vue dashboard and React Native player app will use the same Node.js + Express + TypeScript API and PostgreSQL database. Vue is not a replacement for the backend. No privileged database credentials may be exposed to the browser.
+
+The management dashboard will cover player/team administration, venues, matches, verification/disputes, ranking oversight, staff roles/permissions, audit logs and system health. Backend authorization and geographic scope enforcement are mandatory; frontend route guards alone are insufficient.
+
+**Strict exclusion:** no betting/gambling functionality, betting APIs, odds, wagers, settlement, wallet/balance, gambling risk controls, betting-specific tables, permissions, screens or code may be imported from the reference project. Only generic admin engineering patterns may be considered.
+
+See `docs/ADMIN_DASHBOARD_ARCHITECTURE.md`. The implementation sequence remains Database → API contracts → Backend → Admin and Mobile clients.
