@@ -40,3 +40,14 @@ This log distinguishes decisions explicitly stated in the supplied blueprint fro
 ## Change procedure
 
 A new decision should include context, considered options, selected option, consequences, date and approving person. Supersede old decisions rather than silently rewriting history.
+
+
+## DEC-UI-001 — Facebook-inspired navigation pattern with XPLAYER-specific UX
+
+- **Status:** PROPOSED / accepted as current design direction by product owner on 2026-12-21.
+- Use familiar top-level navigation, tabs, card-based sections, and category-based settings. This is an interaction-pattern reference only; do not copy Facebook branding or social features.
+- XPLAYER remains a sports utility product with no social posting feed, posts, likes, or comments.
+- Dark mode is the default; Light mode is available in Settings → Appearance.
+- Proposed five-item navigation: Home, Matches, Ranks, Notifications, Menu.
+- Database and API design remain ahead of mobile UI implementation.
+- Details: `docs/UI_UX_DESIGN_SPEC.md`.

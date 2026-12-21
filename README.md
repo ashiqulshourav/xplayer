@@ -21,7 +21,7 @@ XPLAYER aims to make verified sports participation and performance measurable fo
 
 ## Current planning status
 
-This pack establishes the planning baseline only. It does not claim that the backend, mobile app, database, API, ranking engine, or match engine have been implemented. Feature statuses are marked `PLANNED`, `PROPOSED`, or `OPEN` unless implementation evidence is recorded.
+This pack establishes the planning baseline only. The UI/UX direction is also documented as a proposal; database and API work remain the first implementation priority. It does not claim that the backend, mobile app, database, API, ranking engine, or match engine have been implemented. Feature statuses are marked `PLANNED`, `PROPOSED`, or `OPEN` unless implementation evidence is recorded.
 
 ## Technology direction
 

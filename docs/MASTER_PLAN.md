@@ -142,3 +142,10 @@ Exact routes, HTTP methods, payloads, errors, auth scopes and pagination must be
 ## 15. Definition of project success
 
 The first useful release should reliably allow a small group to create a match at a venue, record sport events with or without connectivity, synchronize without duplicates, hand over scoring control safely, obtain opponent confirmation, and view an accurate player/team record. Ranking should only be introduced after verification and scoring rules are auditable.
+
+
+## UI/UX Direction (Planning Only)
+
+The current proposed direction uses familiar Facebook-inspired navigation patterns (top-level navigation, tabs, grouped cards, and category-based settings) without copying Facebook branding or social-feed features. XPLAYER has no social posting feed, posts, likes, or comments. Dark mode is the default and Light mode is selectable in Settings → Appearance. Proposed navigation: Home, Matches, Ranks, Notifications, Menu. See `docs/UI_UX_DESIGN_SPEC.md` for the screen/content plan and open decisions.
+
+**Implementation order remains unchanged:** database architecture and API contracts first; mobile UI implementation only after the core backend contracts and match/sync/verification rules are reviewed and accepted.

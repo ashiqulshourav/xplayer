@@ -9,3 +9,11 @@ All notable project-plan and implementation changes should be recorded here. New
 - Added master plan, feature registry, roadmap, architecture, initial database/API drafts, security plan, test strategy and decision log.
 - Brand naming intentionally left undecided.
 - No application implementation or production database migration is claimed by this documentation update.
+
+
+## 2026-12-21 — UI/UX direction recorded
+
+- Added `UI_UX_DESIGN_SPEC.md` with Facebook-inspired navigation patterns adapted for a sports utility app.
+- Recorded Dark mode as default and Light mode as an available Appearance setting.
+- Reaffirmed no social posting feed and database/API-first implementation order.
+- Updated README, Master Plan, Development Roadmap, and Decision Log references.

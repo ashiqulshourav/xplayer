@@ -56,3 +56,8 @@ This is a proposed sequence, not a promise of dates. Each phase has an exit gate
 - Prefer vertical slices over building every screen before a working match flow.
 - Do not build production ranking before verification and ranking rules are approved.
 - Treat offline sync, event audit and controller concurrency as core correctness requirements, not later polish.
+
+
+## UI planning note
+
+The UI direction is documented in `UI_UX_DESIGN_SPEC.md`: familiar Facebook-inspired navigation pattern, XPLAYER-specific sports utility content, Dark default and optional Light mode. This is planning only. It does not move mobile UI ahead of database and API work.
