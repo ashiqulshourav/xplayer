@@ -61,3 +61,10 @@ This is a proposed sequence, not a promise of dates. Each phase has an exit gate
 ## UI planning note
 
 The UI direction is documented in `UI_UX_DESIGN_SPEC.md`: familiar Facebook-inspired navigation pattern, XPLAYER-specific sports utility content, Dark default and optional Light mode. This is planning only. It does not move mobile UI ahead of database and API work.
+
+
+## Management dashboard track (after API foundations)
+
+Once the relevant backend contracts and authorization model are accepted, implement the Vue 3 + TypeScript + Vite management dashboard incrementally alongside the mobile client. Begin with authenticated shell, permission-aware navigation, dashboard summaries, then user/team/venue/match/verification/ranking administration and audit views. The dashboard must consume the shared Express API; do not add a separate backend or direct privileged database access.
+
+See `docs/ADMIN_DASHBOARD_ARCHITECTURE.md`. This track does not change the database/API-first gate.
