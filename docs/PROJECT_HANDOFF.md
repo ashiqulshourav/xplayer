@@ -5,7 +5,7 @@
 **স্ট্যাটাস:** ফ্রেশ নতুন রিপোজিটরি (`xplayer`) — পুরোনো `player` বা `playerx` প্রোটোটাইপ/রেপো থেকে কোনো কোড টেনে আনা হবে না  
 **অ্যাপের নাম:** আপাতত `xplayer` (ফাইনাল নাম পরে ঠিক হবে)  
 **প্ল্যাটফর্ম নীতি:** **Totally Apps** (Android ও iOS via React Native / Expo); ওয়েব/ডোমেইন (`devnotation.com`) শুধু ল্যান্ডিং, ডাউনলোড, প্রাইভেসি/টার্মস ও শেয়ারিংয়ের জন্য।  
-**Last Updated:** 2026-12-21 | **Repo:** `xplayer`
+**Last Updated:** 2026-12-24 | **Repo:** `xplayer`
 
 ---
 
@@ -137,3 +137,16 @@ xplayer/
 2. **PostgreSQL কোর স্কিমা:** `users`, `venues`, `teams`, `team_members`, `matches`, `match_events` টেবিলের SQL তৈরি করে Staging DB-তে বসানো।
 3. **API Contract:** `matches`, `handover`, `confirm/dispute`, এবং `sync/events`-এর JSON payload চূড়ান্ত করা।
 4. **Expo Prototype:** React Native (Expo)-তে Quick Match Check-in → Local Queue → Sync ফ্লো টেস্ট করা।
+
+## ১১. বর্তমান ইমপ্লিমেন্টেশন ও হ্যান্ডঅফ (2026-12-24 — DB-01 locally accepted, staging pending)
+
+- `backend/` foundation যোগ করা হয়েছে: strict TypeScript, Zod environment validation, `pg` runtime/migration pools, transaction helper, graceful shutdown, health checks (`/health`, `/health/ready`) এবং minimal Express app.
+- PostgreSQL-native migration runner যোগ করা হয়েছে: versioned `.sql` + optional `.down.sql`, SHA-256 checksums, advisory-lock concurrency protection, per-migration transactions, history in `infra.schema_migrations`, runtime role থেকে history access revoke করা হয়েছে।
+- Runtime credential (`DATABASE_URL`, role `xplayer_app`) এবং migration credential (`MIGRATION_DATABASE_URL`, role `xplayer_migrator`) আলাদা; `postgres` superuser runtime-এ নিষিদ্ধ এবং startup role guard আছে।
+- Root `.env.example`-এ placeholders only রাখা হয়েছে; `backend/README.md`, `backend/migrations/README.md`, `backend/sql/inspect_privileges.sql` এবং `docs/DATABASE_DESIGN.md`-এ setup, migration conventions এবং future audit/match-event append-only permission pattern documented।
+- Automated unit tests (env, discovery, transactions, health, shutdown, health endpoints) pass; typecheck/build pass. Local PostgreSQL integration tests (migrations, idempotency, concurrency, checksum drift, rollback, transaction failure, restricted runtime permissions) লেখা হয়েছে কিন্তু local credentials configure না থাকায় skip হয়েছে।
+- **Local acceptance (2026-12-24):** operator-configured local `.env` verified without printing secrets. Runtime connection uses `xplayer_app` on `xplayer_dev`; migrations use `xplayer_migrator` on `xplayer_dev`; integration tests use the same two roles on local `xplayer_test` only and abort before connecting for any other database/role. Read-only privilege inspection passed on `xplayer_dev`; `npm run db:status` worked from `backend/`.
+- **Privilege review:** roles are non-superuser with no memberships; runtime has `USAGE` (no `CREATE`) on `app` and no access to `infra`. Default privileges for `xplayer_migrator` in `app` grant `xplayer_app` table `arwd` (`INSERT, SELECT, UPDATE, DELETE`) and sequence `rU` (`SELECT, USAGE`). Future `match_events` and `match_event_audit` migrations must explicitly `REVOKE ALL ... FROM PUBLIC, xplayer_app` and grant only `SELECT, INSERT`; documented in `backend/migrations/README.md` and `docs/DATABASE_DESIGN.md`.
+- **Verification evidence:** `npm run typecheck` pass; `npm run build` pass; `npm test` 37 passed / 0 failed / 0 skipped; `npm run test:integration` 12 passed; `git diff --check` clean. Actual runtime health check returned `/health` 200, `/health/ready` 200 with database `ok`, and graceful shutdown succeeded without timeout against `xplayer_dev` (read-only `SELECT 1` only; no destructive operations; no business tables created).
+- **Status:** `XPL-DB-01` locally `ACCEPTED` (2026-12-24). `XPL-DB-01-STAGING` remains `PLANNED` / pending separate staging verification; local acceptance does not claim staging, production or Supabase.
+- **Next recommended task:** detailed database requirements and ERD design (entity relationships, constraints, append-only event/audit model, verification/dispute/controller epochs, ranking storage and identity model), not premature API or mobile UI implementation. Resolve relevant `DECISION_LOG.md` open decisions before adding business-domain migrations.

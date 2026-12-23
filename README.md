@@ -22,7 +22,33 @@ XPLAYER aims to make verified sports participation and performance measurable fo
 
 ## Current planning status
 
-This pack establishes the planning baseline only. The UI/UX direction is also documented as a proposal; database and API work remain the first implementation priority. It does not claim that the backend, mobile app, database, API, ranking engine, or match engine have been implemented. Feature statuses are marked `PLANNED`, `PROPOSED`, or `OPEN` unless implementation evidence is recorded.
+This pack establishes the planning baseline plus the initial DB-01 database
+foundation under `backend/`. DB-01 is locally accepted against `xplayer_dev` and
+`xplayer_test` as of 2026-12-24 (typecheck, build, unit tests, serial PostgreSQL
+integration suite, privilege inspection, health check and graceful shutdown
+passed). Staging verification remains pending. The mobile app, full API, ranking
+engine and match engine are not implemented. Feature statuses are marked
+`PLANNED`, `PROPOSED`, `OPEN`, `IN_PROGRESS` or `ACCEPTED` only with recorded
+evidence.
+
+## Local database foundation (DB-01)
+
+- Environment template: copy `.env.example` to `.env` at the repository root and
+  fill placeholders locally. Never commit credentials.
+- Runtime role: `DATABASE_URL` must use `xplayer_app` (never `postgres`).
+- Migration role: `MIGRATION_DATABASE_URL` must use `xplayer_migrator`; keep it
+  separate from runtime credentials.
+- Backend commands (run from `backend/`): `npm install`, `npm run typecheck`,
+  `npm run build`, `npm test`, `npm run db:status`, `npm run db:migrate`,
+  `npm run db:rollback`.
+- Health endpoints: `GET /health` (liveness) and `GET /health/ready` (database
+  readiness).
+- See `backend/README.md` and `docs/DATABASE_DESIGN.md` for migration conventions,
+  integration-test setup, and the explicit append-only permission pattern for
+  future match-event and audit tables.
+- Local acceptance evidence and staging-pending status are recorded in
+  `docs/DATABASE_DESIGN.md`, `docs/FEATURE_REGISTRY.md`, `docs/CHANGELOG.md` and
+  `docs/PROJECT_HANDOFF.md`.
 
 ## Technology direction
 

@@ -17,6 +17,8 @@ No implementation status is inferred from this planning pack. All features begin
 | XPL-FOUND-02 | Foundation | Node.js + Express API skeleton | PLANNED | Environment and API conventions |
 | XPL-FOUND-03 | Foundation | Expo mobile app skeleton | PLANNED | Android-first |
 | XPL-FOUND-04 | Foundation | dev/staging/main workflow | PLANNED | Separate DBs and secrets |
+| XPL-DB-01 | Database | Local PostgreSQL foundation: Zod env, pg pools, transactions, checksummed SQL migrations, health checks, graceful shutdown | ACCEPTED | Locally accepted 2026-12-24: typecheck/build pass; 37/37 tests pass; 12/12 serial PostgreSQL integration tests pass on local xplayer_test; xplayer_dev privilege review passed read-only; evidence in DATABASE_DESIGN.md and CHANGELOG.md. Staging verification tracked separately as pending |
+| XPL-DB-01-STAGING | Database | DB-01 staging verification | PLANNED | Pending staging credentials/environment; local acceptance does not claim staging or production |
 | XPL-AUTH-01 | Identity | Registration and login | PLANNED | OTP/email verification and anti-bot design |
 | XPL-AUTH-02 | Identity | Token refresh and session handling | PLANNED | Auth threat model |
 | XPL-USER-01 | Player | Player profile and sport/location data | PLANNED | Identity and privacy decisions |

@@ -1,0 +1,31 @@
+{
+  "name": "@xplayer/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --env-file-if-exists=../.env dist/src/server.js",
+    "dev": "npm run build && node --env-file-if-exists=../.env dist/src/server.js",
+    "db:migrate": "npm run build && node --env-file-if-exists=../.env dist/src/migrations/cli.js up",
+    "db:rollback": "npm run build && node --env-file-if-exists=../.env dist/src/migrations/cli.js down 1",
+    "db:status": "npm run build && node --env-file-if-exists=../.env dist/src/migrations/cli.js status",
+    "test": "npm run build && node --env-file-if-exists=../.env --test-concurrency=1 --test \"dist/tests/*.test.js\"",
+    "test:integration": "npm run build && node --env-file-if-exists=../.env --test-concurrency=1 --test dist/tests/db.integration.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}
